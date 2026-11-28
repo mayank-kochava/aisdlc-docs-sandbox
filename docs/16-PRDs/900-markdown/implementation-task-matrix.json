@@ -1,0 +1,200 @@
+{
+  "matrix_id": "wi_prd900_5500dc-r1",
+  "prd": {
+    "id": "wi_prd900_5500dc",
+    "folder": "local/900-markdown",
+    "docs_ref": null
+  },
+  "design_ref": {
+    "eng_plan_sha": null,
+    "plans_index_sha": null
+  },
+  "project_type": "A",
+  "gate": {
+    "name": "G2b",
+    "owner_role": "feature_leader",
+    "asana_gid": null,
+    "decision": null,
+    "decided_at": null
+  },
+  "generated_at": "2026-11-28T18:24:49.188445Z",
+  "generated_by": "taskmatrix 0.1.0",
+  "source_path": "tasks",
+  "tasks": [
+    {
+      "id": "T901",
+      "title": "Add a part-of label to the n8n ServiceAccount (synthetic)",
+      "title_clean": "Add a part-of label to the n8n ServiceAccount (synthetic)",
+      "summary": "",
+      "flags": [
+        {
+          "level": "yellow",
+          "text": "Modifies kustomization.yaml, which isn't in the repo and no task creates it"
+        }
+      ],
+      "description": "",
+      "source": {
+        "file": "eng-tasks.md",
+        "heading": "T901 — Add a part-of label to the n8n ServiceAccount (synthetic)",
+        "anchors": [],
+        "pattern": ""
+      },
+      "repo": "Kochava/ko-k8s-apps",
+      "stack": "yaml-tf",
+      "domain_manifest": "infra",
+      "governance": "infra",
+      "files": {
+        "create": [],
+        "modify": [
+          "n8n/app/base/serviceaccount.yaml",
+          "qa",
+          "kustomization.yaml"
+        ],
+        "test": []
+      },
+      "file_sources": {},
+      "interfaces": {
+        "consumes": "",
+        "produces": ""
+      },
+      "owner": {
+        "kind": "coding-runtime",
+        "id": "coding-agent",
+        "reason": "infra: infra repo",
+        "confidence": 0.36,
+        "evidence": [
+          {
+            "source": "agents.yaml",
+            "ref": "infra repo"
+          }
+        ],
+        "assignee": null,
+        "lane": "infra"
+      },
+      "allocation": "ai",
+      "depends_on": [],
+      "inferred_depends_on": [],
+      "wave": 0,
+      "requirements": [],
+      "contracts": [],
+      "estimate": {
+        "size": "M",
+        "tokens_est": null
+      },
+      "status": "planned",
+      "dispatch": null,
+      "kind": "implement",
+      "grounding": {
+        "repo_ref": "d8c64d6b27326bed101c7c78670a5c82b2394bdc",
+        "resolved": [
+          "n8n/app/base/serviceaccount.yaml"
+        ],
+        "missing": [
+          "qa",
+          "kustomization.yaml"
+        ],
+        "fixed": {},
+        "existing_symbols": [],
+        "missing_symbols": [],
+        "exemplars": [
+          "n8n/app/base/configmap.yaml",
+          "n8n/app/base/deployment.yaml",
+          "n8n/app/base/externalsecret.yaml",
+          "n8n/app/base/httproute.yaml",
+          "n8n/app/base/kustomization.yaml"
+        ],
+        "status": "new",
+        "notes": []
+      },
+      "test_cmd": "for f in {files}; do case $f in */templates/*|templates/*) ;; *.yaml|*.yml) grep -q '{{' $f || python3 -c 'import sys,yaml; list(yaml.safe_load_all(open(sys.argv[1])))' $f || exit 1;; esac; done"
+    },
+    {
+      "id": "TG1",
+      "title": "Run tests & validate build",
+      "title_clean": "Run tests & validate build",
+      "summary": "",
+      "flags": [],
+      "description": "Run the full build and tests for Kochava/ko-k8s-apps with every task above merged. Do not edit source.",
+      "source": {
+        "file": "generated",
+        "heading": "TG1",
+        "anchors": [],
+        "pattern": ""
+      },
+      "repo": "Kochava/ko-k8s-apps",
+      "stack": "yaml-tf",
+      "domain_manifest": null,
+      "governance": "default",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "file_sources": {},
+      "interfaces": {
+        "consumes": "",
+        "produces": ""
+      },
+      "owner": {
+        "kind": "gate",
+        "id": "test-change-gate",
+        "reason": "Test/Change gate for Kochava/ko-k8s-apps before its PR",
+        "confidence": 0.9,
+        "evidence": [
+          {
+            "source": "agents.yaml",
+            "ref": "test-change-gate per repo"
+          }
+        ],
+        "assignee": null,
+        "lane": null
+      },
+      "allocation": "ai",
+      "depends_on": [
+        "T901"
+      ],
+      "inferred_depends_on": [],
+      "wave": 1,
+      "requirements": [],
+      "contracts": [],
+      "estimate": {
+        "size": "M",
+        "tokens_est": null
+      },
+      "status": "planned",
+      "dispatch": null,
+      "kind": "gate",
+      "grounding": null,
+      "test_cmd": "for f in {files}; do case $f in */templates/*|templates/*) ;; *.yaml|*.yml) grep -q '{{' $f || python3 -c 'import sys,yaml; list(yaml.safe_load_all(open(sys.argv[1])))' $f || exit 1;; esac; done"
+    }
+  ],
+  "waves": [
+    [
+      "T901"
+    ],
+    [
+      "TG1"
+    ]
+  ],
+  "coverage": {
+    "requirements_total": 0,
+    "covered": 0,
+    "uncovered": []
+  },
+  "conflicts": [],
+  "open_questions": [
+    {
+      "task_id": "T901",
+      "question": "Owner allocation for T901 has low confidence (0.36); confirm coding-agent manually before dispatch.",
+      "reason": "infra: infra repo"
+    }
+  ],
+  "decisions": "",
+  "warnings": [
+    "T901: `qa` has no folder in the repo; check where it belongs",
+    "T901: `kustomization.yaml` has no folder in the repo; check where it belongs",
+    "T901: path not found in repo: qa",
+    "T901: path not found in repo: kustomization.yaml"
+  ],
+  "removed": []
+}
